@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alessa Claro — Full-Stack Engineer & AI Developer. 25 deployed projects. Fort Lauderdale, FL.">
+  <title>Alessa Claro ✦ IT Support & AV Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#FF69B4;--pink-deep:#ff3d9a;--bg:#0a0008;--text:#fff;--dim:rgba(255,255,255,.55);--muted:rgba(255,255,255,.3);--border:rgba(255,105,180,.1);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+    a{color:inherit;text-decoration:none;}
+    .hero-eyebrow,.s-label,.stat-label,.exp-period,.proj-num,.tag-pink,.tag-dark,.splash-year,.splash-bottom span,.nav-links a,.fact-label,.extra-label,.cat-btn,.info-label,.fact-k{font-family:'JetBrains Mono',monospace;}
+    .hero-eyebrow::before{content:'$ whoami  // ';color:#4ade80;}
+    .s-label::before{content:'// ';}
+
+    /* ── Custom cursor ── */
+    #cur-dot{position:fixed;width:8px;height:8px;background:var(--pink);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+    #cur-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(255,105,180,.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;mix-blend-mode:difference;}
+    body:hover #cur-dot{width:10px;height:10px;}
+    a:hover~#cur-dot,button:hover~#cur-dot{width:0;height:0;}
+
+    /* ── Keyframes ── */
+    @keyframes marqueeRun{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    @keyframes glitterFall{0%{transform:translateY(-10px) rotate(0deg);opacity:.8;}100%{transform:translateY(110px) rotate(360deg);opacity:0;}}
+    @keyframes glowRing{0%,100%{opacity:.35;transform:scale(1);}50%{opacity:.7;transform:scale(1.08);}}
+    @keyframes shimmer{0%,100%{opacity:.6;}50%{opacity:1;}}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+    @keyframes stripScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    @keyframes countUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ── Splash ── */
+    #splash{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9000;overflow:hidden;transition:opacity .8s ease;}
+    #splash.hiding{opacity:0;pointer-events:none;}
+    .splash-bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 48px;}
+    .splash-logo{font-family:'Dancing Script',cursive;font-size:22px;color:var(--pink);}
+    .splash-year{font-size:11px;color:rgba(255,105,180,.35);letter-spacing:2px;text-transform:uppercase;}
+    .marquee-wrap{position:absolute;top:50%;left:0;width:100%;transform:translateY(-50%);overflow:hidden;pointer-events:none;}
+    .marquee-run{display:flex;white-space:nowrap;font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,80px);font-weight:900;color:var(--pink);opacity:.04;animation:marqueeRun 22s linear infinite;}
+    .splash-center{text-align:center;position:relative;z-index:1;}
+    .splash-name{font-family:'Dancing Script',cursive;font-size:clamp(56px,10vw,110px);color:var(--pink);line-height:1;text-shadow:0 0 60px rgba(255,105,180,.5);margin-bottom:8px;}
+    .splash-sub{font-family:'Playfair Display',serif;font-size:clamp(13px,1.8vw,18px);color:rgba(255,255,255,.38);letter-spacing:.35em;text-transform:uppercase;margin-bottom:52px;}
+    .splash-bottom{position:absolute;bottom:28px;left:0;right:0;display:flex;justify-content:center;gap:48px;}
+    .splash-bottom span{font-size:11px;color:rgba(255,105,180,.3);letter-spacing:2px;text-transform:uppercase;}
+    .glitter{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+    .glitter-dot{position:absolute;border-radius:50%;background:var(--pink);animation:glitterFall linear infinite;}
+
+    /* ── Buttons ── */
+    .btn-pink{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:100px;background:var(--pink);color:#0a0008;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:none;transition:all .3s;}
+    .btn-pink:hover{background:var(--pink-deep);transform:translateY(-2px);box-shadow:0 15px 40px rgba(255,105,180,.4);}
+    .btn-outline{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:100px;background:transparent;color:var(--pink);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(255,105,180,.35);cursor:none;transition:all .3s;text-decoration:none;}
+    .btn-outline:hover{border-color:var(--pink);background:rgba(255,105,180,.07);transform:translateY(-2px);}
+
+    /* ── Nav ── */
+    #nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 5%;transition:all .4s;}
+    #nav.scrolled{background:rgba(10,0,8,.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,105,180,.06);}
+    .nav-logo{font-family:'Dancing Script',cursive;font-size:22px;color:var(--pink);}
+    .nav-links{display:flex;gap:36px;}
+    .nav-links a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4);transition:color .25s;cursor:none;}
+    .nav-links a:hover{color:var(--pink);}
+
+    /* ── Clip reveal ── */
+    .clip-wrap{overflow:hidden;}
+    .clip-inner{display:block;transform:translateY(110%);opacity:0;}
+
+    /* ── Hero ── */
+    #hero{min-height:100vh;display:grid;grid-template-columns:1fr auto;gap:0 40px;align-items:center;padding:120px 5% 80px;position:relative;overflow:hidden;}
+    #hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 45%,rgba(255,105,180,.1) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(255,61,154,.05) 0%,transparent 50%);pointer-events:none;}
+    .hero-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,105,180,.6);font-family:'DM Sans',sans-serif;margin-bottom:20px;overflow:hidden;}
+    .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(64px,10vw,140px);font-weight:900;line-height:.85;letter-spacing:-.04em;margin-bottom:0;}
+    .hero-h1 .pink{color:var(--pink);font-style:italic;display:block;}
+    .hero-avail{display:flex;align-items:center;gap:10px;margin-top:28px;overflow:hidden;}
+    .green-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;flex-shrink:0;animation:shimmer 2s infinite;}
+    .hero-desc{font-size:16px;line-height:1.85;color:var(--dim);max-width:480px;margin:28px 0;}
+    .hero-desc strong{color:var(--pink);font-weight:500;}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+    .hero-stats{margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,105,180,.08);display:grid;grid-template-columns:repeat(3,auto);gap:0 48px;justify-content:start;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,48px);font-weight:700;color:var(--pink);line-height:1;}
+    .stat-label{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1.5px;margin-top:4px;text-transform:uppercase;}
+    .hero-char{display:flex;align-items:center;justify-content:center;position:relative;}
+    #char-wrap{position:relative;width:340px;}
+
+    /* ── Marquee strip ── */
+    .mq-strip{background:var(--pink);padding:14px 0;overflow:hidden;white-space:nowrap;}
+    .mq-strip-inner{display:inline-flex;animation:stripScroll 18s linear infinite;}
+    .mq-strip span{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#0a0008;padding:0 32px;}
+    .mq-strip span.dot{padding:0;opacity:.5;}
+
+    /* ── Section base ── */
+    section.s{padding:120px 5%;position:relative;border-top:1px solid rgba(255,105,180,.05);}
+    .s-num{font-family:'Playfair Display',serif;font-size:clamp(100px,14vw,200px);font-weight:900;color:rgba(255,105,180,.04);line-height:1;position:absolute;top:60px;right:5%;pointer-events:none;user-select:none;letter-spacing:-.05em;}
+    .s-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,105,180,.55);font-family:'DM Sans',sans-serif;margin-bottom:16px;}
+    .s-title{font-family:'Playfair Display',serif;font-weight:700;line-height:1.05;color:#fff;}
+
+    /* ── About ── */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px 80px;align-items:start;}
+    .about-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,105,180,.4);flex-shrink:0;filter:brightness(1.05) saturate(1.1);}
+    .about-bio{font-size:15px;line-height:1.9;color:var(--dim);}
+    .about-bio2{font-size:15px;line-height:1.9;color:var(--dim);margin-bottom:24px;}
+    .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+    .tag-dark{font-size:11px;padding:5px 14px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);}
+    .tag-pink{font-size:11px;padding:5px 14px;border-radius:100px;background:rgba(255,105,180,.1);border:1px solid rgba(255,105,180,.2);color:var(--pink);}
+    .skill-pill{font-size:13px;padding:11px 20px;border-radius:100px;background:rgba(255,105,180,.05);border:1px solid rgba(255,105,180,.18);color:rgba(255,255,255,.8);letter-spacing:.3px;transition:all .25s;cursor:none;}
+    .skill-pill:hover{background:rgba(255,105,180,.12);border-color:var(--pink);color:#fff;transform:translateY(-2px);}
+    .extra-box{margin-top:36px;padding:24px;border-radius:16px;border:1px solid rgba(255,105,180,.1);background:rgba(255,105,180,.02);}
+    .extra-label{font-size:11px;color:rgba(255,105,180,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+
+    /* ── Projects ── */
+    .cat-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;}
+    .cat-btn{padding:9px 22px;border-radius:100px;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,105,180,.12);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:none;transition:all .22s;}
+    .cat-btn.active{background:var(--pink);color:#0a0008;border-color:var(--pink);}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+    .proj-card{border:1px solid rgba(255,105,180,.08);border-radius:18px;padding:28px;transition:border-color .3s,transform .3s,background .3s;position:relative;overflow:hidden;background:rgba(255,255,255,.015);height:100%;display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:none;}
+    .proj-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,105,180,.09),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;}
+    .proj-card:hover{border-color:rgba(255,105,180,.35);transform:translateY(-5px);background:rgba(255,105,180,.03);}
+    .proj-card:hover::before{opacity:1;}
+    .proj-num{font-size:11px;color:rgba(255,255,255,.18);letter-spacing:2px;margin-bottom:16px;}
+    .proj-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.25;}
+    .proj-desc{font-size:13px;line-height:1.75;color:rgba(255,255,255,.48);flex-grow:1;margin-bottom:16px;}
+    .proj-footer{display:flex;justify-content:space-between;align-items:center;}
+    .proj-tags{display:flex;flex-wrap:wrap;gap:6px;}
+    .proj-arrow{font-size:18px;color:rgba(255,105,180,.35);flex-shrink:0;transition:color .2s,transform .2s;}
+    .proj-card:hover .proj-arrow{color:var(--pink);transform:translate(3px,-3px);}
+
+    /* ── Experience ── */
+    .exp-list{display:flex;flex-direction:column;gap:0;margin-top:52px;}
+    .exp-card{border-top:1px solid rgba(255,105,180,.08);padding:36px 0;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;transition:background .3s;position:relative;}
+    .exp-card::after{content:'';position:absolute;left:0;top:0;width:0;height:1px;background:var(--pink);transition:width .5s ease;}
+    .exp-card:hover::after{width:100%;}
+    .exp-role{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:4px;}
+    .exp-co{font-size:13px;color:var(--pink);font-weight:500;margin-bottom:12px;}
+    .exp-period{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right;}
+    .exp-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,.5);margin-bottom:14px;}
+    /* ── AV Systems ── */
+    .av-stats{display:flex;gap:48px;flex-wrap:wrap;margin:36px 0 48px;}
+    .av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+    .av-card{border:1px solid rgba(255,105,180,.1);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.015);transition:border-color .3s,transform .3s;}
+    .av-card:hover{border-color:rgba(255,105,180,.35);transform:translateY(-5px);}
+    .av-card img{width:100%;height:170px;object-fit:cover;display:block;background:rgba(255,105,180,.05);filter:saturate(1.1);}
+    .av-card-body{padding:20px 22px 24px;}
+    .av-card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:8px;}
+    .av-card-desc{font-size:13px;line-height:1.7;color:rgba(255,255,255,.5);}
+    .av-awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:56px;}
+    .award-card{border:1px solid rgba(255,105,180,.18);border-radius:18px;padding:16px;background:rgba(255,105,180,.03);}
+    .award-card img{width:100%;max-height:340px;object-fit:contain;border-radius:10px;display:block;background:rgba(255,255,255,.03);}
+    .award-cap{font-size:12px;color:var(--pink);letter-spacing:1px;margin-top:14px;font-family:'JetBrains Mono',monospace;}
+
+    /* ── Contact ── */
+    .contact-big{font-family:'Playfair Display',serif;font-size:clamp(48px,9vw,130px);font-weight:900;line-height:.88;letter-spacing:-.04em;margin-bottom:48px;}
+    .contact-big .pink{color:var(--pink);font-style:italic;}
+    .contact-p{font-size:17px;line-height:1.8;color:rgba(255,255,255,.5);max-width:480px;margin-bottom:48px;}
+    .contact-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+    .contact-info{display:flex;gap:16px;align-items:center;padding:18px 26px;border-radius:14px;border:1px solid rgba(255,105,180,.1);background:rgba(255,105,180,.02);width:fit-content;}
+    .info-label{font-size:13px;color:rgba(255,255,255,.35);margin-bottom:3px;}
+    .info-val{font-size:15px;font-weight:500;}
+    .info-div{width:1px;height:32px;background:rgba(255,105,180,.12);}
+    .contact-right{display:flex;flex-direction:column;gap:18px;padding-top:40px;}
+    .fact-box{padding:26px;border-radius:16px;border:1px solid rgba(255,105,180,.1);background:rgba(255,105,180,.02);}
+    .fact-label{font-size:11px;color:rgba(255,105,180,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+    .fact-row{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid rgba(255,105,180,.07);padding-bottom:12px;margin-bottom:12px;}
+    .fact-row:last-child{border:none;margin:0;padding:0;}
+    .fact-k{color:rgba(255,255,255,.4);}
+    .fact-v{font-weight:500;}
+    .footer{margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,105,180,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+    .footer-script{font-family:'Dancing Script',cursive;font-size:20px;color:rgba(255,105,180,.35);}
+    .footer-copy{font-size:12px;color:rgba(255,255,255,.12);}
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar{width:3px;}
+    ::-webkit-scrollbar-track{background:var(--bg);}
+    ::-webkit-scrollbar-thumb{background:rgba(255,105,180,.35);border-radius:3px;}
+
+
+    /* ── Testimonials ── */
+    #testimonials{padding:110px 5% 90px;background:linear-gradient(145deg,#160010 0%,#09000d 40%,#190016 75%,#0e0008 100%);position:relative;overflow:hidden;border-top:none!important;}
+    .bk{position:absolute;border-radius:50%;pointer-events:none;}
+    .t-cards-wrap{display:flex;justify-content:center;align-items:center;position:relative;min-height:340px;margin-bottom:52px;}
+    .t-card{position:absolute;background:rgba(255,182,193,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:28px 26px;color:#fff;box-shadow:0 8px 40px rgba(255,105,180,.2),inset 0 1px 0 rgba(255,255,255,.12);transition:box-shadow .3s;cursor:default;}
+    .t-card:hover{box-shadow:0 16px 60px rgba(255,105,180,.45),inset 0 1px 0 rgba(255,255,255,.2);}
+    .t-quote{font-size:14px;line-height:1.7;margin-bottom:16px;font-weight:400;color:rgba(255,255,255,.95);}
+    .t-stars{color:#ffd700;font-size:18px;margin-bottom:14px;letter-spacing:3px;}
+    .t-author{display:flex;align-items:center;gap:10px;}
+    .t-avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,105,180,.25);border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+    .t-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.3px;}
+    .t-headline-wrap{text-align:center;position:relative;z-index:2;}
+    .t-headline{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,54px);font-weight:700;color:#fff;display:inline-block;}
+    .t-letter{display:inline-block;opacity:0;transform:translateY(-18px);transition:opacity .25s ease,transform .25s ease;}
+    .t-letter.show{opacity:1;transform:translateY(0);}
+
+    /* ── Responsive ── */
+    @media(max-width:900px){
+      #hero{grid-template-columns:1fr;padding-top:140px;}
+      .hero-char{display:none;}
+      .about-grid{grid-template-columns:1fr;}
+      #contact .contact-layout{grid-template-columns:1fr!important;}
+      .exp-card{grid-template-columns:1fr;}
+      .exp-period{text-align:left;}
+    }
+    @media(max-width:600px){
+      .splash-bar{padding:16px 24px;}
+      #nav{padding:16px 5%;}
+      .nav-links{gap:18px;}
+      .s-num{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- cursor -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- ══ SPLASH ══ -->
+<div id="splash">
+  <div class="glitter" id="glitter"></div>
+  <div class="splash-bar">
+    <span class="splash-logo">Alessa Claro</span>
+    <span class="splash-year">Portfolio 2025</span>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-run" id="marquee-text"></div>
+  </div>
+  <div class="splash-center">
+    <div class="splash-name">Alessa</div>
+    <div class="splash-sub">IT Support Specialist &amp; AV Technician</div>
+    <button class="btn-pink" id="enter-btn" style="font-size:13px;padding:16px 56px;">Enter Portfolio →</button>
+  </div>
+  <div class="splash-bottom">
+    <span>25 Projects</span>
+    <span>Bilingual EN/ES</span>
+    <span>Fort Lauderdale FL</span>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div id="main" style="display:none;">
+
+  <nav id="nav">
+    <span class="nav-logo">AC ✦</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#av">AV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div id="hero-left">
+      <p class="hero-eyebrow"><span class="clip-wrap"><span class="clip-inner">IT Support Specialist · AV Technician · Bilingual EN/ES</span></span></p>
+      <h1 class="hero-h1">
+        <span class="clip-wrap"><span class="clip-inner" id="hi-name1">Alessa</span></span>
+        <span class="pink clip-wrap" style="overflow:hidden;display:block;"><span class="clip-inner" id="hi-name2">Claro</span></span>
+      </h1>
+      <div class="hero-avail" id="hi-avail" style="opacity:0;">
+        <div class="green-dot"></div>
+        <span>Ticket queue open — hiring me for IT Support &amp; AV roles</span>
+      </div>
+      <p class="hero-desc" style="opacity:0;">Bilingual IT support specialist and <strong>Geek Squad Agent &amp; Computing Category Advisor</strong> — hardware and software diagnostics, Windows and Linux troubleshooting, Raspberry Pi systems, and live-event audiovisual support. B.S. in Information Systems. Fort Lauderdale, FL.</p>
+      <div class="hero-btns" id="hi-btns" style="opacity:0;">
+        <a href="#projects" class="btn-pink">View Projects →</a>
+        <a href="mailto:alessa@alessatech.com" class="btn-outline">Say Hi 💌</a>
+      </div>
+      <div class="hero-stats" id="hi-stats" style="opacity:0;">
+        <div><div class="stat-num" data-target="25">0</div><div class="stat-label">Projects</div></div>
+        <div><div class="stat-num">EN/ES</div><div class="stat-label">Bilingual</div></div>
+        <div><div class="stat-num">B.S.B.A.</div><div class="stat-label">UNLV · Info Systems</div></div>
+      </div>
+    </div>
+    <div class="hero-char">
+      <div id="char-wrap">
+        <div style="position:absolute;width:300px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,105,180,.25) 0%,transparent 65%);animation:glowRing 3s ease-in-out infinite;pointer-events:none;z-index:0;"></div>
+        <div style="position:absolute;width:220px;height:220px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,61,154,.14) 0%,transparent 60%);animation:glowRing 4.5s ease-in-out infinite 1.2s;pointer-events:none;z-index:0;"></div>
+        <img src="./avatar.jpeg" alt="Alessa Claro" id="hero-avatar"
+          style="width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 24px 60px rgba(255,105,180,.55)) saturate(1.1) brightness(1.02);animation:float 5s ease-in-out infinite;opacity:0;transition:opacity .8s ease 1s;">
+        <div class="char-badge" style="position:absolute;bottom:40px;left:-15px;background:rgba(10,0,8,.9);backdrop-filter:blur(14px);border:1px solid rgba(255,105,180,.22);border-radius:12px;padding:10px 18px;z-index:2;">
+          <div style="font-size:10px;color:rgba(255,105,180,.6);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">$ currently_at</div>
+          <div style="font-size:13px;font-weight:500;">Geek Squad Agent · Computing Category Advisor, Best Buy ✦</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="mq-strip" id="mq1">
+    <div class="mq-strip-inner">
+      <span>IT Support Specialist</span><span class="dot">✦</span>
+      <span>AV Technician</span><span class="dot">✦</span>
+      <span>Hardware Diagnostics</span><span class="dot">✦</span>
+      <span>Bilingual EN/ES</span><span class="dot">✦</span>
+      <span>Linux · Raspberry Pi</span><span class="dot">✦</span>
+      <span>Fort Lauderdale FL</span><span class="dot">✦</span>
+      <span>IT Support Specialist</span><span class="dot">✦</span>
+      <span>AV Technician</span><span class="dot">✦</span>
+      <span>Hardware Diagnostics</span><span class="dot">✦</span>
+      <span>Bilingual EN/ES</span><span class="dot">✦</span>
+      <span>Linux · Raspberry Pi</span><span class="dot">✦</span>
+      <span>Fort Lauderdale FL</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT 01 -->
+  <section class="s" id="about">
+    <div class="s-num">01</div>
+    <div class="about-grid">
+      <div>
+        <p class="s-label">About Me</p>
+        <h2 class="s-title" style="font-size:clamp(32px,4.5vw,60px);margin-bottom:32px;">Fixing tech<br>that <em style="color:var(--pink);">actually works</em></h2>
+        <div style="display:flex;gap:16px;margin-bottom:28px;">
+          <img src="./photo.jpg" alt="Alessa Claro" class="about-photo">
+          <p class="about-bio">IT support specialist and bilingual (EN/ES) technologist. At Best Buy I diagnose hardware and software issues, set up and configure devices, and explain technical findings in plain language. I also administer Linux and Raspberry Pi systems and run professional AV for live events: mixing consoles, line arrays, wireless mics, projectors, and DMX lighting.</p>
+        </div>
+        <p class="about-bio2">B.S.B.A. in Information Systems from UNLV (Achievement Award, under 18 months). A.A. with 4.00 GPA · Phi Theta Kappa. Lean Six Sigma Yellow Belt · Salesforce Data Protection Superbadge.</p>
+        <div class="tags">
+          <span class="tag-dark">Fort Lauderdale, FL</span>
+          <span class="tag-dark">English · Spanish · French</span>
+          <span class="tag-dark">github.com/Alessandra-Claro</span>
+        </div>
+      </div>
+      <div>
+        <p class="s-label" style="margin-bottom:20px;">Skills</p>
+        <div id="skills-list" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;"></div>
+        <div class="extra-box">
+          <p class="extra-label">Also Expert In</p>
+          <div class="tags" id="extra-tags"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS 02 -->
+  <section class="s" id="projects">
+    <div class="s-num">02</div>
+    <div style="margin-bottom:48px;">
+      <p class="s-label">25 Deployed Projects</p>
+      <h2 class="s-title" style="font-size:clamp(32px,4.5vw,60px);">My <em style="color:var(--pink);">Work</em></h2>
+    </div>
+    <div class="cat-filters" id="cat-filters"></div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- EXPERIENCE 03 -->
+  <section class="s" id="experience">
+    <div class="s-num">03</div>
+    <p class="s-label">Work History</p>
+    <h2 class="s-title" style="font-size:clamp(32px,4.5vw,60px);">
+      <em style="color:var(--pink);">Experience</em>
+    </h2>
+    <div class="exp-list" id="exp-list"></div>
+  </section>
+  <!-- AV SYSTEMS -->
+  <section class="s av-section">
+    <a name="av"></a>
+    <div class="s-num">AV</div>
+    <p class="s-label">Audiovisual Systems</p>
+    <h2 class="s-title" style="font-size:clamp(32px,4.5vw,60px);">Live <em style="color:var(--pink);">Sound &amp; Light</em></h2>
+    <div class="av-stats">
+      <div><div class="stat-num">25%</div><div class="stat-label">Less technical downtime</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-label">Events per day</div></div>
+      <div><div class="stat-num">UNLV</div><div class="stat-label">AV Technician · 2024</div></div>
+    </div>
+    <div class="av-grid">
+      <div class="av-card">
+        <img src="./av-mixing-console.jpg" alt="Digital Mixing Consoles">
+        <div class="av-card-body"><div class="av-card-title">Digital Mixing Consoles</div><div class="av-card-desc">Set up, patched and operated digital consoles for campus events, including gain staging and I/O routing.</div></div>
+      </div>
+      <div class="av-card">
+        <img src="./av-line-array.jpg" alt="Line Array Speakers">
+        <div class="av-card-body"><div class="av-card-title">Line Array Speakers</div><div class="av-card-desc">Deployed and tuned line array PA systems for lectures, concerts and large-room events.</div></div>
+      </div>
+      <div class="av-card">
+        <img src="./av-wireless-mic.jpg" alt="Wireless Mic Arrays">
+        <div class="av-card-body"><div class="av-card-title">Wireless Mic Arrays</div><div class="av-card-desc">Managed wireless microphone arrays across 10+ daily events with real-time troubleshooting.</div></div>
+      </div>
+      <div class="av-card">
+        <img src="./av-dmx-lighting.jpg" alt="DMX Lighting">
+        <div class="av-card-body"><div class="av-card-title">DMX Lighting</div><div class="av-card-desc">Programmed and ran DMX theatrical lighting rigs for stage and campus productions.</div></div>
+      </div>
+      <div class="av-card">
+        <img src="./av-projector-signal.jpg" alt="Projectors & Signal Chains">
+        <div class="av-card-body"><div class="av-card-title">Projectors & Signal Chains</div><div class="av-card-desc">LCD/laser projectors and HDMI / VGA / DisplayPort signal chains, tested before doors opened.</div></div>
+      </div>
+      <div class="av-card">
+        <img src="./av-tech-rider.jpg" alt="Pre-Event Tech Riders">
+        <div class="av-card-body"><div class="av-card-title">Pre-Event Tech Riders</div><div class="av-card-desc">Wrote complete technical riders: power sequencing, cable management, I/O routing and gain staging.</div></div>
+      </div>
+    </div>
+    <div class="av-awards">
+      <div class="award-card">
+        <img src="./best-buy-award.jpg" alt="Best Buy achievement award">
+        <p class="award-cap">// Best Buy · Achievement award for outstanding performance</p>
+      </div>
+      <div class="award-card">
+        <img src="./unlv-achievement-award.jpg" alt="UNLV Achievement Award">
+        <p class="award-cap">// UNLV · Achievement Award · B.S.B.A. in under 18 months</p>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <!-- bokeh circles -->
+    <div class="bk" style="width:320px;height:320px;background:#ff69b4;top:-60px;left:-90px;opacity:.2;filter:blur(55px);"></div>
+    <div class="bk" style="width:220px;height:220px;background:#ff1493;top:8%;right:4%;opacity:.18;filter:blur(50px);"></div>
+    <div class="bk" style="width:180px;height:180px;background:#ffb6c1;bottom:18%;left:18%;opacity:.15;filter:blur(45px);"></div>
+    <div class="bk" style="width:130px;height:130px;background:#fff;top:28%;right:28%;opacity:.06;filter:blur(40px);"></div>
+    <div class="bk" style="width:260px;height:260px;background:#7b2fa0;bottom:-40px;right:-60px;opacity:.22;filter:blur(55px);"></div>
+    <div class="bk" style="width:150px;height:150px;background:#ff69b4;bottom:10%;left:45%;opacity:.12;filter:blur(40px);"></div>
+    <!-- light streaks -->
+    <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+      <div style="position:absolute;width:130%;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(255,105,180,.9) 30%,rgba(255,20,147,.8) 60%,transparent 100%);transform:rotate(-22deg);top:32%;left:-15%;filter:blur(1px);"></div>
+      <div style="position:absolute;width:90%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,182,193,.5),transparent);transform:rotate(-22deg);top:46%;left:8%;filter:blur(2px);"></div>
+      <div style="position:absolute;width:60%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:rotate(-22deg);top:55%;right:5%;filter:blur(1px);"></div>
+    </div>
+    <!-- cards + headline -->
+    <div style="position:relative;z-index:1;">
+      <div class="t-cards-wrap" id="t-cards-wrap"></div>
+      <div class="t-headline-wrap">
+        <span class="t-headline" id="t-headline">Over 10 Clients Satisfied</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT 04 -->
+  <section class="s" id="contact">
+    <div class="s-num">04</div>
+    <div class="contact-layout" style="display:grid;grid-template-columns:1fr 1fr;gap:60px 80px;align-items:start;">
+      <div>
+        <p class="s-label">Open a Ticket</p>
+        <h2 class="contact-big">Let's<br><span class="pink">Debug</span><br>Together</h2>
+        <p class="contact-p">Open to full-time remote or South Florida IT support and audiovisual roles in a ticket-based environment. I fix real problems for real people.</p>
+        <div class="contact-btns">
+          <a href="mailto:alessa@alessatech.com" class="btn-pink">Email Me 💌</a>
+          <a href="https://github.com/Alessandra-Claro" target="_blank" class="btn-outline">GitHub</a>
+          <a href="https://linkedin.com/in/Alessandra-Claro" target="_blank" class="btn-outline">LinkedIn</a>
+        </div>
+        <div class="contact-info">
+          <div><div class="info-label">📍 Location</div><div class="info-val">Fort Lauderdale, FL</div></div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="fact-box">
+          <p class="fact-label">Quick Facts</p>
+          <div class="fact-row"><span class="fact-k">Response time</span><span class="fact-v">Within 7 business days</span></div>
+          <div class="fact-row"><span class="fact-k">Languages</span><span class="fact-v">EN · ES · FR</span></div>
+          <div class="fact-row"><span class="fact-k">Availability</span><span class="fact-v" style="color:#4ade80;">Open to work ✦</span></div>
+          <div class="fact-row"><span class="fact-k">Work type</span><span class="fact-v">Remote · Hybrid · On-site (South Florida)</span></div>
+        </div>
+        <div class="fact-box">
+          <p class="fact-label">Education</p>
+          <div style="font-size:15px;font-weight:500;margin-bottom:6px;">B.S.B.A. — Information Systems</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.42);">UNLV Lee Business School · Achievement Award · Under 18 months</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span class="footer-script">Alessa Claro ✦</span>
+      <span class="footer-copy">Built with love, passion, and hot pink ✦ 2025</span>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+const PROJECTS = [
+  {title:"Sardi Peruvian Cuisine",url:"https://www.sardiperuviancuisine.com/",desc:"Production restaurant website — HTML/CSS/JS via Cloudflare Pages with CI/CD, live analytics, OpenTable + DoorDash integrations. ~500 visitors on launch day.",tags:["HTML","CSS","JS","Cloudflare","CI/CD"],cat:"Featured"},
+  {title:"Horror Game",url:"https://horror-game.alessatech.workers.dev/",desc:"First-person browser horror survival game — raycaster engine, A* pathfinding AI across 3 enemy types, 12-slot inventory, lore terminals, dual-item escape.",tags:["HTML","JS","Raycaster","A* AI"],cat:"Featured"},
+  {title:"IS Licensing Core",url:"https://alessandra-claro.github.io/IS-Licensing-Core/",desc:"Enterprise licensing platform with live Neural Desk API terminal, IS catalog, AES encryption, B.IS degree verification, and 30-day API license deployment.",tags:["HTML","JS","API","AES"],cat:"Featured"},
+  {title:"Operations Automation Suite",url:"https://operationsautomationsuite.infinityfreeapp.com/",desc:"Full-stack PHP business operations platform with automated workflow management, JSON data handling, and live manager dashboard.",tags:["PHP","MySQL","JSON"],cat:"Full-Stack"},
+  {title:"Ops Suite — Manager Dashboard",url:"https://operationsautomationsuite.infinityfreeapp.com/manager.html",desc:"Authenticated internal management view — real-time data visibility, record management, and operational control.",tags:["PHP","Dashboard","Auth"],cat:"Full-Stack"},
+  {title:"English Student Portal",url:"https://englishhub.infinityfreeapp.com/login.php",desc:"PHP/MySQL student login portal with authenticated access, progress tracking, and personalized learning resources.",tags:["PHP","MySQL","Auth","EdTech"],cat:"Full-Stack"},
+  {title:"Platinum English",url:"https://platinum-english.infinityfreeapp.com/",desc:"PHP-powered English education platform with structured curriculum delivery and clean UX.",tags:["PHP","Education","UX"],cat:"Full-Stack"},
+  {title:"Everything AI",url:"https://vectaflow-ai.42web.io/?i=1",desc:"Live AI workflow and automation business platform — service tiers, automation value propositions, lead capture for enterprise clients.",tags:["AI","Business","Lead Gen"],cat:"AI"},
+  {title:"Logic Checker",url:"https://alessa.playful.app/cxq6-logic-checker",desc:"AI-powered reasoning tool evaluating logical consistency — identifying fallacies, contradictions, and reasoning gaps.",tags:["AI","Logic","LLM"],cat:"AI"},
+  {title:"App Ideas Generator",url:"https://alessa.playful.app/cxkv-app-ideas-generator",desc:"Type any word and get 3 unique fleshed-out app concepts instantly.",tags:["AI","Creativity","LLM"],cat:"AI"},
+  {title:"Pranker",url:"https://alessa.playful.app/aeg2-pranker",desc:"AI-powered prank idea generator — describe your target and get custom harmless scenarios.",tags:["AI","Fun","LLM"],cat:"AI"},
+  {title:"Learn English Idioms",url:"https://alessa.playful.app/wmgy-learn-english-idioms",desc:"Interactive tool teaching common idioms through definitions and examples for non-native speakers.",tags:["EdTech","AI","Bilingual"],cat:"AI"},
+  {title:"SmartBags",url:"https://alessandra-claro.github.io/SmartBag/",desc:"Product landing page for a modular vegan bag brand — gym, tech, and travel essentials with catalog and cart.",tags:["HTML","CSS","JS","E-Commerce"],cat:"Web"},
+  {title:"Geek Squad Triage",url:"https://alessandra-claro.github.io/Geek-Squad-Triage/",desc:"Agent console simulating the full 4-step customer intake workflow — device diagnostics, protection plan, work order generation.",tags:["HTML","CSS","JS","Simulation"],cat:"Web"},
+  {title:"Pure Chemistry",url:"https://alessandra-claro.github.io/Pure-Chemistry/",desc:"Digital health archive exploring chemical foundations of wellness — molecular structures and body function.",tags:["HTML","CSS","JS","Health"],cat:"Web"},
+  {title:"7PointOps Dashboard",url:"https://alessa.playful.app/vogs-7pointops-dashboard",desc:"Business ops dashboard built around a 7-point performance framework.",tags:["Dashboard","Ops","Analytics"],cat:"Web"},
+  {title:"Budget Tracker",url:"https://alessa.playful.app/7ftf-budget-tracker",desc:"Personal finance app — log income/expenses, set goals, visualize spending in real time.",tags:["Finance","JS","UI"],cat:"Apps"},
+  {title:"Nail Art Studio",url:"https://alessa.playful.app/f3dv-nail-art-generator",desc:"Calibrate your hand, select patterns or upload images, apply per nail, save looks.",tags:["Creative","JS","Canvas"],cat:"Apps"},
+  {title:"Guess the Pop Song",url:"https://alessa.playful.app/yqke-guess-the-pop-song",desc:"Music quiz game — identify popular songs from clues across genres and decades.",tags:["Game","Music","JS"],cat:"Games"},
+  {title:"Rainbow Dash Game",url:"https://alessa.playful.app/3lgd-rainbow-dash-game",desc:"Fast-paced browser arcade with rainbow visuals, smooth controls, and progressive difficulty.",tags:["Game","JS","Arcade"],cat:"Games"},
+  {title:"Pizza Roulette",url:"https://alessandra-claro.github.io/Pizza-Roulette/",desc:"Vegas-style pizza roulette — 37 slices, 15 categories, seasonal options, 1000 chips.",tags:["Game","Fun","JS"],cat:"Games"},
+  {title:"Cat Chase",url:"https://alessandra-claro.github.io/Cat-Chase/",desc:"2D game where you chase a black cat through a forest — modeled after Alessa herself.",tags:["Game","2D","Custom Art"],cat:"Games"},
+  {title:"Character Design (Spline)",url:"https://my.spline.design/alessasrecentdesigns-V8gBTMUmsusECor7vIT1395U/",desc:"2D personal avatar in Spline across 50–100 labeled vector layers — professional design file management.",tags:["Spline","Vector","Design"],cat:"Design"},
+];
+
+const SKILLS = [
+  "Hardware & Software Diagnostics",
+  "Windows · Linux (Devuan) · Raspberry Pi",
+  "Ticket Documentation · Root-Cause Analysis",
+  "AV Systems · Mixing Consoles · DMX Lighting",
+  "Bug Reproduction · QA · User Training",
+  "Device Setup & Configuration",
+  "Repair vs. Replace Assessment",
+  "Bilingual Customer Service · EN/ES",
+];
+
+const EXTRA = ["HDMI/VGA/DisplayPort Chains","Wireless Mic Arrays","Gain Staging","Pre-Event Tech Riders","Salesforce","MariaDB & SQL","Python (pandas)","GitHub Actions CI/CD"];
+
+const EXPERIENCE = [
+  {role:"Geek Squad Agent & Computing Category Advisor",co:"Best Buy, Fort Lauderdale, FL",period:"Jun 2026 – Present",desc:"Diagnose hardware and software issues on laptops and desktops, set up and configure devices, and explain findings in plain language. Supervise the computing department and coach teammates on troubleshooting. Ranked #23 company-wide on tracked metrics with an achievement award.",tags:["Diagnostics","Windows","Customer Support","Training"]},
+  {role:"Systems Administrator & Database Architect",co:"El Dorado Technologies, Las Vegas, NV",period:"May – Dec 2025",desc:"Troubleshot hardware failures and configuration issues on Linux servers and Raspberry Pi infrastructure, and advised stakeholders on repair vs. rebuild decisions. Built a normalized database and PHP/MariaDB platform that cut manual operational tasks.",tags:["Linux","Raspberry Pi","SysAdmin","MariaDB"]},
+  {role:"Full-Stack Software Engineer",co:"Sardi Peruvian Cuisine, Wilton Manors, FL",period:"Feb 2025 – Present",desc:"Deployed a production website with a CI/CD pipeline (live updates in under 30s, 400 unique visitors on launch day). Built Tu Inventario, a bilingual inventory app, and trained staff to use it daily.",tags:["CI/CD","Cloudflare","Staff Training"]},
+  {role:"Beta Tester & AI-Augmented Developer (Freelance)",co:"Playful, Remote",period:"Apr 2026 – Present",desc:"Diagnosed and documented critical application failures, including inference timeouts and API rate-limit edge cases, with reproduction steps. Shipped 11 mini-apps.",tags:["QA","Bug Reproduction","Documentation"]},
+  {role:"WordPress & SEO Developer, Data Analyst",co:"Sports Media, Inc., Remote",period:"Apr – Nov 2025",desc:"Managed SEO across WordPress sites, built Excel dashboards and Python (pandas) analyses, explained findings to non-technical stakeholders, and translated 300+ pages into Spanish.",tags:["WordPress","Python","Bilingual"]},
+  {role:"Audiovisuals Technician",co:"University of Nevada, Las Vegas",period:"Mar – Dec 2024",desc:"Ran professional AV across 10+ daily events: digital mixing consoles, line arrays, wireless mic arrays, projectors, and DMX lighting. Wrote pre-event tech riders, trained new technicians, and cut technical downtime by 25%.",tags:["AV Systems","Live Events","Gain Staging","DMX"]},
+];
+
+const CATS = ['All','Featured','Full-Stack','AI','Web','Apps','Games','Design'];
+
+/* ── Cursor ── */
+const curDot  = document.getElementById('cur-dot');
+const curRing = document.getElementById('cur-ring');
+let rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  const x=e.clientX,y=e.clientY;
+  curDot.style.left=x+'px'; curDot.style.top=y+'px';
+  rx+=(x-rx)*.12; ry+=(y-ry)*.12;
+  curRing.style.left=rx+'px'; curRing.style.top=ry+'px';
+  requestAnimationFrame(()=>{ rx+=(x-rx)*.12; ry+=(y-ry)*.12; });
+});
+document.querySelectorAll('a,button,.proj-card,.cat-btn,.skill-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{curDot.style.width='0';curDot.style.height='0';curRing.style.width='56px';curRing.style.height='56px';curRing.style.borderColor='rgba(255,105,180,.8)';});
+  el.addEventListener('mouseleave',()=>{curDot.style.width='8px';curDot.style.height='8px';curRing.style.width='36px';curRing.style.height='36px';curRing.style.borderColor='rgba(255,105,180,.5)';});
+});
+
+/* ── Splash ── */
+(function(){
+  const words="IT SUPPORT SPECIALIST  ✦  AV TECHNICIAN  ✦  TROUBLESHOOTER  ✦  ";
+  document.getElementById('marquee-text').textContent=(words+words+words+words);
+  const g=document.getElementById('glitter');
+  for(let i=0;i<14;i++){
+    const d=document.createElement('div');d.className='glitter-dot';
+    const sz=3+Math.random()*5;
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:-10px;opacity:.7;animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*4}s;animation-name:glitterFall;`;
+    g.appendChild(d);
+  }
+  document.getElementById('enter-btn').addEventListener('click',function(){
+    this.textContent='✨';
+    document.getElementById('splash').classList.add('hiding');
+    setTimeout(enterSite,700);
+  });
+})();
+
+/* ── Enter site ── */
+function enterSite(){
+  const main=document.getElementById('main');
+  main.style.display='block';
+  setTimeout(()=>{
+    initNav();
+    renderSkills();
+    renderExtraTags();
+    renderCategories();
+    renderProjects('All');
+    renderExperience();
+    initTestimonials();
+    initGSAP();
+  },50);
+}
+
+/* ── Nav ── */
+function initNav(){
+  window.addEventListener('scroll',()=>{
+    document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+  });
+}
+
+/* ── Render ── */
+function renderSkills(){
+  const list=document.getElementById('skills-list');
+  SKILLS.forEach(s=>{list.innerHTML+=`<span class="skill-pill">${s}</span>`;});
+}
+function renderExtraTags(){
+  const el=document.getElementById('extra-tags');
+  EXTRA.forEach(t=>{el.innerHTML+=`<span class="tag-dark">${t}</span>`;});
+}
+function renderCategories(){
+  const wrap=document.getElementById('cat-filters');
+  CATS.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='cat-btn'+(c==='All'?' active':'');btn.dataset.cat=c;btn.textContent=c;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');renderProjects(c);
+    });
+    wrap.appendChild(btn);
+  });
+}
+function renderProjects(cat){
+  const grid=document.getElementById('projects-grid');grid.innerHTML='';
+  const filtered=cat==='All'?PROJECTS:PROJECTS.filter(p=>p.cat===cat);
+  filtered.forEach((p,i)=>{
+    const tags=p.tags.map(t=>`<span class="tag-pink">${t}</span>`).join('');
+    const card=document.createElement('a');
+    card.className='proj-card';card.href=p.url;card.target='_blank';card.rel='noopener noreferrer';
+    card.innerHTML=`
+      <div class="proj-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="proj-title">${p.title}</div>
+      <div class="proj-desc">${p.desc}</div>
+      <div class="proj-footer"><div class="proj-tags">${tags}</div><span class="proj-arrow">↗</span></div>`;
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',`${((e.clientX-r.left)/r.width)*100}%`);
+      card.style.setProperty('--my',`${((e.clientY-r.top)/r.height)*100}%`);
+    });
+    grid.appendChild(card);
+  });
+  if(window.gsap){gsap.from('.proj-card',{opacity:0,y:40,stagger:.05,duration:.6,ease:'power3.out'});}
+}
+function renderExperience(){
+  const list=document.getElementById('exp-list');
+  EXPERIENCE.forEach((e,i)=>{
+    const tags=e.tags.map(t=>`<span class="tag-pink">${t}</span>`).join('');
+    const card=document.createElement('div');card.className='exp-card';
+    card.innerHTML=`
+      <div>
+        <div class="exp-role">${e.role}</div>
+        <div class="exp-co">${e.co}</div>
+        <p class="exp-desc">${e.desc}</p>
+        <div class="tags">${tags}</div>
+      </div>
+      <span class="exp-period">${e.period}</span>`;
+    list.appendChild(card);
+  });
+}
+
+/* ── GSAP ── */
+function initGSAP(){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero clip reveals */
+  const clips=['.hero-eyebrow .clip-inner','#hi-name1','#hi-name2'];
+  clips.forEach((sel,i)=>{
+    gsap.to(sel,{y:'0%',opacity:1,duration:1.1,ease:'power4.out',delay:.3+i*.15});
+  });
+  gsap.to('#hi-avail',{opacity:1,y:0,duration:.9,ease:'power3.out',delay:.95});
+  gsap.to('.hero-desc', {opacity:1,y:0,duration:.9,ease:'power3.out',delay:1.1});
+  gsap.to('#hi-btns', {opacity:1,y:0,duration:.9,ease:'power3.out',delay:1.25});
+  gsap.to('#hi-stats',{opacity:1,y:0,duration:.9,ease:'power3.out',delay:1.4});
+  gsap.to('#hero-avatar',{opacity:1,duration:1.2,delay:.8,ease:'power2.out'});
+
+  /* Count-up for stats */
+  const countEl=document.querySelector('.stat-num[data-target]');
+  if(countEl){
+    ScrollTrigger.create({trigger:'#hero',start:'top 80%',onEnter:()=>{
+      let n=0;const target=parseInt(countEl.dataset.target);
+      const t=setInterval(()=>{n++;countEl.textContent=n+'+';if(n>=target)clearInterval(t);},60);
+    }});
+  }
+
+  /* Section title reveals on scroll */
+  gsap.utils.toArray('.s-title,.s-label').forEach(el=>{
+    gsap.from(el,{
+      scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none none'},
+      opacity:0,y:50,duration:1,ease:'power3.out'
+    });
+  });
+
+  /* Section number parallax */
+  gsap.utils.toArray('.s-num').forEach(el=>{
+    gsap.to(el,{
+      scrollTrigger:{trigger:el.closest('section'),scrub:1},
+      y:-60,ease:'none'
+    });
+  });
+
+  /* About grid */
+  gsap.from('.about-grid > div',{
+    scrollTrigger:{trigger:'#about',start:'top 75%'},
+    opacity:0,y:60,stagger:.2,duration:1,ease:'power3.out'
+  });
+
+  /* Skill pills stagger */
+  gsap.from('.skill-pill',{
+    scrollTrigger:{trigger:'#skills-list',start:'top 85%',once:true,onEnter:()=>{},onLeaveBack:()=>{}},
+    immediateRender:false,
+    opacity:0,scale:.85,stagger:.04,duration:.5,ease:'back.out(1.5)',
+    onComplete:()=>{document.querySelectorAll('.skill-pill').forEach(el=>{el.style.opacity='1';el.style.transform='none';});}
+  });
+  /* Fallback: ensure pills are visible if ScrollTrigger never fires */
+  setTimeout(()=>{
+    document.querySelectorAll('.skill-pill').forEach(el=>{
+      if(getComputedStyle(el).opacity==='0'){el.style.opacity='1';el.style.transform='none';}
+    });
+  },1200);
+
+  /* Experience cards */
+  gsap.from('.exp-card',{
+    scrollTrigger:{trigger:'#experience',start:'top 75%'},
+    opacity:0,y:40,stagger:.1,duration:.8,ease:'power3.out'
+  });
+
+  /* Contact */
+  gsap.from('.contact-big',{
+    scrollTrigger:{trigger:'#contact',start:'top 75%'},
+    opacity:0,y:80,duration:1.2,ease:'power4.out'
+  });
+  gsap.from('.contact-right',{
+    scrollTrigger:{trigger:'#contact',start:'top 75%'},
+    opacity:0,x:60,duration:1,delay:.3,ease:'power3.out'
+  });
+
+}
+/* ── Testimonials ── */
+function initTestimonials(){
+  const CARDS=[
+    {quote:'"I asked her to create a horror game, and she finished it in under an hour!"',name:'John S., Computer Science Major',av:'🎮',w:248,x:-190,y:22,rot:-9},
+    {quote:'"A skilled professional who significantly enhanced our project — making it cost-effective and genuinely impactful."',name:'Sophia VH., Business Owner',av:'💼',w:278,x:0,y:-18,rot:1},
+    {quote:'"Her design skills and grasp of user experience greatly improved our restaurant website layout."',name:'James V., Restaurant Owner',av:'🍽️',w:258,x:195,y:18,rot:7},
+  ];
+
+  const wrap=document.getElementById('t-cards-wrap');
+  const cards=[];
+
+  CARDS.forEach((c,i)=>{
+    const el=document.createElement('div');
+    el.className='t-card';
+    el.style.cssText=`width:${c.w}px;left:calc(50% + ${c.x - c.w/2}px);top:50%;margin-top:-${c.w*0.55}px;transform:rotate(${c.rot}deg) translateY(-280px) scale(0.3);opacity:0;z-index:${i===1?3:i===0?2:1};`;
+    el.innerHTML=`<p class="t-quote">${c.quote}</p><div class="t-stars">★★★★★</div><div class="t-author"><div class="t-avatar">${c.av}</div><span class="t-name">${c.name}</span></div>`;
+    wrap.appendChild(el);
+    cards.push({el, baseT:`rotate(${c.rot}deg) translateY(0px) scale(1)`});
+  });
+
+  // Split headline letters
+  const hl=document.getElementById('t-headline');
+  const raw=hl.textContent;
+  hl.innerHTML=raw.split('').map(ch=>ch===' '?'<span class="t-letter" style="display:inline-block;width:.28em;">&nbsp;</span>':`<span class="t-letter">${ch}</span>`).join('');
+  hl.style.opacity='1';
+
+  let done=false;
+  const obs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting && !done){
+      done=true;
+
+      // Cards pop in like notifications
+      cards.forEach(({el,baseT},i)=>{
+        setTimeout(()=>{
+          el.style.transition='transform .65s cubic-bezier(.34,1.62,.64,1), opacity .35s ease';
+          el.style.transform=baseT;
+          el.style.opacity='1';
+        }, i*240);
+      });
+
+      // Headline scales in
+      const totalCardTime = cards.length*240 + 180;
+      hl.style.transform='scale(.7)';
+      hl.style.transition='transform .7s cubic-bezier(.34,1.4,.64,1)';
+      setTimeout(()=>{ hl.style.transform='scale(1)'; }, totalCardTime);
+
+      // Letter drop
+      setTimeout(()=>{
+        hl.querySelectorAll('.t-letter').forEach((l,i)=>{
+          setTimeout(()=>l.classList.add('show'), i*45);
+        });
+      }, totalCardTime+400);
+    }
+  },{threshold:0.25});
+  obs.observe(document.getElementById('testimonials'));
+}
+
+</script>
+</body>
+</html>

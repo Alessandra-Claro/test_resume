@@ -410,7 +410,7 @@
     <div style="position:relative;z-index:1;">
       <div class="t-cards-wrap" id="t-cards-wrap"></div>
       <div class="t-headline-wrap">
-        <span class="t-headline" id="t-headline">Over 10 Clients Satisfied</span>
+        <span class="t-headline">Clients Satisfied</span>
       </div>
     </div>
   </section>
@@ -720,7 +720,7 @@ function initTestimonials(){
   });
 
   // Split headline letters
-  const hl=document.getElementById('t-headline');
+  const hl=document.querySelector('.t-headline');
   const raw=hl.textContent;
   hl.innerHTML=raw.split('').map(ch=>ch===' '?'<span class="t-letter" style="display:inline-block;width:.28em;">&nbsp;</span>':`<span class="t-letter">${ch}</span>`).join('');
   hl.style.opacity='1';
